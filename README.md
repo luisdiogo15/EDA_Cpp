@@ -42,6 +42,23 @@ As listas de jogadores são guardadas em **arrays dinâmicos**. Quando um jogado
 | [`inic.cpp`](src/inic.cpp) e [`ficheiros.cpp`](src/ficheiros.cpp) | Inicialização a partir dos dados de exemplo, gravação e carregamento |
 | [`gestao.cpp`](src/gestao.cpp) e [`jornada.cpp`](src/jornada.cpp) | Gestão do plantel e simulação das jornadas |
 
+## Decisões técnicas
+
+- Os arrays dinâmicos foram usados para aplicar explicitamente as operações de alocação, cópia e libertação de memória estudadas na unidade curricular. A inserção ordenada por posição e a remoção por índice estão centralizadas em `jogo.cpp`.
+- A lógica de convocatória e jornada está separada do menu, para que as regras não dependam da interação com o terminal.
+- A gravação em texto permite retomar uma época sem introduzir uma base de dados; a aplicação mantém apenas o estado local.
+
+## Testes
+
+O teste em [`tests/test_jogadores.cpp`](tests/test_jogadores.cpp) verifica a inserção ordenada, a procura, a remoção e o caso em que a lista volta a ficar vazia. Não depende da aleatoriedade das jornadas.
+
+```sh
+g++ -std=c++11 -Isrc tests/test_jogadores.cpp src/jogo.cpp -o /tmp/eda_fc_tests
+/tmp/eda_fc_tests
+```
+
+O [workflow CI](.github/workflows/ci.yml) compila o simulador e executa este teste em alterações à `main` e pull requests.
+
 ## Autores
 
 | Autor | Principais contribuições |
