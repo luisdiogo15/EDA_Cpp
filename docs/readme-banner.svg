@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" role="img" aria-labelledby="title desc">
+<title id="title">EDA FC</title><desc id="desc">Composição conceptual com uma formação, circulação de bola e troca entre um titular e um suplente.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16151c"/><stop offset="1" stop-color="#293e27"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#b8e889" stop-opacity=".16"/><stop offset="1" stop-color="#b8e889" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#b8e889" stroke-opacity=".035"/></pattern>
+  <clipPath id="frame"><rect x="1" y="1" width="1198" height="234" rx="17"/></clipPath>
+</defs>
+<style>
+
+.sub-player { animation:sub 5s ease-in-out infinite; }
+@keyframes sub {0%,14%{transform:translateY(0)}48%,87%{transform:translateY(-99px)}92%{opacity:1;transform:translateY(-99px)}96%{opacity:0;transform:translateY(-99px)}100%{opacity:0;transform:translateY(0)}}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.fc-ball {animation:pass 7s ease-in-out infinite;}
+.fc-enter {animation:enter-pitch 7s ease-in-out infinite;}
+.fc-exit {animation:leave-pitch 7s ease-in-out infinite;}
+@keyframes pass {0%,12%{transform:translate(0,0)}28%{transform:translate(68px,40px)}44%,58%{transform:translate(143px,12px)}73%,93%{transform:translate(174px,20px)}96%{opacity:0;transform:translate(174px,20px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes enter-pitch {0%,40%{transform:translate(0,0)}62%,94%{transform:translate(-125px,5px)}98%{opacity:0;transform:translate(-125px,5px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes leave-pitch {0%,40%{transform:translate(0,0)}62%,94%{transform:translate(125px,-5px)}98%{opacity:0;transform:translate(125px,-5px)}100%{opacity:0;transform:translate(0,0)}}
+</style>
+<g clip-path="url(#frame)">
+  <rect width="1200" height="236" fill="url(#bg)"/><ellipse cx="955" cy="110" rx="340" ry="215" fill="url(#glow)"/>
+  <rect x="612" width="588" height="236" fill="url(#grid)"/>
+  <path d="M610 28V208" stroke="#b8e889" stroke-opacity=".12"/>
+  <rect x="43" y="34" width="43" height="4" rx="2" fill="#b8e889"/>
+  <text x="42" y="94" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="760" fill="#f2eef9" text-anchor="start">EDA FC</text>
+  <text x="43" y="142" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="550" fill="#e3dfeb" text-anchor="start">Gestão de futebol</text>
+  <text x="43" y="190" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#b8e889" text-anchor="start">C++ · Arrays dinâmicos</text>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <text x="644" y="29" fill="#b8e889" font-size="17" font-weight="650">Titulares (11)</text>
+  <text x="1017" y="29" fill="#b8e889" font-size="17" font-weight="650">Suplentes (6)</text>
+  <rect x="643" y="41" width="352" height="176" rx="9" fill="#233c28" stroke="#7c9f69" stroke-width="1.5"/>
+  <g fill="none" stroke="#96bd7b" stroke-width="1.4" opacity=".48"><rect x="653" y="51" width="332" height="156" rx="3"/><path d="M819 51V207M653 88H700V170H653M985 88H938V170H985 M653 111H670V147H653M985 111H968V147H985"/><circle cx="819" cy="129" r="29"/><circle cx="819" cy="129" r="2"/><path d="M639 115H653V143H639M985 115H999V143H985"/></g>
+  <g fill="#bedfa0" stroke="#d5edbd" stroke-width="1.5">
+    <circle cx="674" cy="129" r="7"/>
+    <circle cx="731" cy="67" r="7"/><circle cx="731" cy="108" r="7"/><circle cx="731" cy="151" r="7"/><circle cx="731" cy="192" r="7"/>
+    <circle cx="838" cy="67" r="7"/><circle cx="838" cy="108" r="7"/><circle cx="838" cy="151" r="7"/><circle cx="838" cy="192" r="7"/>
+    <circle cx="930" cy="166" r="7"/>
+  </g>
+  <g fill="none" stroke="#d3ebb5" stroke-opacity=".26" stroke-dasharray="3 7"><path d="M765 76L833 116 908 88 939 96"/><path d="M1055 83H1007L930 88"/></g>
+  <circle class="fc-ball" cx="765" cy="76" r="4.8" fill="#fff9e4" stroke="#20351d" stroke-width="1.5"/>
+  <g fill="#2c452b" stroke="#729454" stroke-width="1.2">
+     <rect x="1017" y="45" width="147" height="170" rx="10"/>
+     <rect x="1023" y="58" width="64" height="49" rx="7"/><rect x="1094" y="58" width="64" height="49" rx="7"/>
+     <rect x="1023" y="111" width="64" height="43" rx="7"/><rect x="1094" y="111" width="64" height="43" rx="7"/>
+     <rect x="1023" y="158" width="64" height="43" rx="7"/><rect x="1094" y="158" width="64" height="43" rx="7"/>
+  </g>
+  <g fill="#ccebb0" stroke="#e1f4ca" stroke-width="1.3"><circle cx="1126" cy="83" r="8"/><circle cx="1055" cy="132" r="8"/><circle cx="1126" cy="132" r="8"/><circle cx="1055" cy="180" r="8"/><circle cx="1126" cy="180" r="8"/></g>
+  <circle class="fc-exit" cx="930" cy="88" r="8" fill="#a2bb91" stroke="#d5edbd" stroke-width="1.5"/><g class="fc-enter"><circle cx="1055" cy="83" r="10" fill="#b8e889" stroke="#ebffd2" stroke-width="2"/><circle cx="1055" cy="83" r="3" fill="#456537"/></g>
+</g></g><rect x="1" y="1" width="1198" height="234" rx="17" fill="none" stroke="#b8e889" stroke-opacity=".37" stroke-width="2"/></svg>

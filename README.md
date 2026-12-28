@@ -1,3 +1,5 @@
+<img src="docs/readme-banner.svg" width="100%" alt="EDA FC — formação de titulares, circulação de bola e substituição">
+
 # EDA FC · Simulador de futebol
 
 **1.º projeto prático de Estruturas de Dados e Algoritmos · 2025/2026 · Grupo 2**
