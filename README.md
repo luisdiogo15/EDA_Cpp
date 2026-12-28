@@ -1,21 +1,21 @@
-<img src="docs/readme-banner.svg" width="100%" alt="EDA FC — formação de titulares, circulação de bola e substituição">
+<img src="docs/readme-banner.svg" width="100%" alt="EDA FC — starting line-up, ball movement and a substitution.">
 
-# EDA FC · Simulador de futebol
+# EDA FC · Football Club Simulator
 
-**1.º projeto prático de Estruturas de Dados e Algoritmos · 2025/2026 · Grupo 2**
+**First practical project for Data Structures and Algorithms · 2025/2026 · Group 2**
 
-Simulador em C++ para gerir o plantel do EDA FC e acompanhar o clube ao longo de uma época de 34 jornadas, com dois jogos contra cada um dos 17 adversários. A interação é feita no terminal.
+A C++ simulator for managing the EDA FC squad throughout a 34-matchday season, with two matches against each of 17 opponents. The program runs in the terminal.
 
-## Funcionalidades
+## Features
 
-- **Convocatória.** Seleção automática de titulares, suplentes e não convocados, com trocas manuais para a próxima jornada.
-- **Gestão do plantel.** Alteração da tática, treino para mudar a posição ou melhorar a qualidade de um jogador, e gestão de lesões e castigos.
-- **Simulação de jornadas.** Geração do resultado, atualização da pontuação, registo de substituições e entrada de novos jogadores na lista de transferências.
-- **Gravação e retoma.** Gravação do progresso num ficheiro de texto e carregamento a partir do menu.
+- **Squad selection.** Automatic selection of starters, substitutes and unselected players, with manual changes for the next matchday.
+- **Squad management.** Change tactics, train players to change position or improve their quality, and manage injuries and suspensions.
+- **Matchday simulation.** Generate results, update points, record substitutions and add new players to the transfer list.
+- **Save and resume.** Save progress to a text file and load it from the menu.
 
-## Compilar e executar
+## Build and run
 
-É necessário um compilador com suporte para C++11. A partir da raiz do repositório, execute os comandos abaixo. O programa procura `nomes.txt` e `equipas.txt` no diretório atual, por isso é executado dentro de `src/`.
+A compiler supporting C++11 is required. Run the following commands from the repository root. The program reads `nomes.txt` and `equipas.txt` from the current directory, so it must run inside `src/`.
 
 ```sh
 cd src
@@ -23,47 +23,47 @@ g++ -std=c++11 *.cpp -o eda_fc.out
 ./eda_fc.out
 ```
 
-| Tecla | Ação |
+| Key | Action |
 | :---: | --- |
-| `s` | Simular a próxima jornada |
-| `o` | Abrir o menu de gestão |
-| `g` | Gravar o progresso em `src/save.txt` |
-| `c` | Carregar o progresso de `src/save.txt` |
-| `q` | Sair |
+| `s` | Simulate the next matchday |
+| `o` | Open the management menu |
+| `g` | Save progress to `src/save.txt` |
+| `c` | Load progress from `src/save.txt` |
+| `q` | Quit |
 
-## Organização do código
+## Code organisation
 
-As listas de jogadores são guardadas em **arrays dinâmicos**. Quando um jogador muda de lista, como acontece numa lesão ou num regresso ao plantel, o programa remove-o do array de origem e insere-o no de destino.
+Player lists are stored in **dynamic arrays**. When a player moves between lists, for example after an injury or return to the squad, the program removes them from the source array and inserts them into the destination.
 
-| Módulo | Responsabilidade |
+| Module | Responsibility |
 | --- | --- |
-| [`main.cpp`](src/main.cpp) | Menu principal e ligação entre os módulos |
-| [`jogo.cpp`](src/jogo.cpp) e [`memoria.cpp`](src/memoria.cpp) | Operações sobre os arrays de jogadores e libertação de memória |
-| [`inic.cpp`](src/inic.cpp) e [`ficheiros.cpp`](src/ficheiros.cpp) | Inicialização a partir dos dados de exemplo, gravação e carregamento |
-| [`gestao.cpp`](src/gestao.cpp) e [`jornada.cpp`](src/jornada.cpp) | Gestão do plantel e simulação das jornadas |
+| [`main.cpp`](src/main.cpp) | Main menu and module coordination |
+| [`jogo.cpp`](src/jogo.cpp) and [`memoria.cpp`](src/memoria.cpp) | Player array operations and memory release |
+| [`inic.cpp`](src/inic.cpp) and [`ficheiros.cpp`](src/ficheiros.cpp) | Initialisation from sample data, saving and loading |
+| [`gestao.cpp`](src/gestao.cpp) and [`jornada.cpp`](src/jornada.cpp) | Squad management and matchday simulation |
 
-## Decisões técnicas
+## Technical decisions
 
-- Os arrays dinâmicos foram usados para aplicar explicitamente as operações de alocação, cópia e libertação de memória estudadas na unidade curricular. A inserção ordenada por posição e a remoção por índice estão centralizadas em `jogo.cpp`.
-- A lógica de convocatória e jornada está separada do menu, para que as regras não dependam da interação com o terminal.
-- A gravação em texto permite retomar uma época sem introduzir uma base de dados; a aplicação mantém apenas o estado local.
+- Dynamic arrays explicitly apply the allocation, copying and deallocation operations studied in the course. Ordered insertion by position and removal by index are centralised in `jogo.cpp`.
+- Squad selection and matchday logic are separate from the menu, so the rules do not depend on terminal interaction.
+- Text-file persistence allows a season to be resumed without introducing a database; the application keeps its state locally.
 
-## Testes
+## Tests
 
-O teste em [`tests/test_jogadores.cpp`](tests/test_jogadores.cpp) verifica a inserção ordenada, a procura, a remoção e o caso em que a lista volta a ficar vazia. Não depende da aleatoriedade das jornadas.
+The test in [`tests/test_jogadores.cpp`](tests/test_jogadores.cpp) checks ordered insertion, search, removal and the case where the list becomes empty again. It does not depend on random matchday results.
 
 ```sh
 g++ -std=c++11 -Isrc tests/test_jogadores.cpp src/jogo.cpp -o /tmp/eda_fc_tests
 /tmp/eda_fc_tests
 ```
 
-O [workflow CI](.github/workflows/ci.yml) compila o simulador e executa este teste em alterações à `main` e pull requests.
+The [CI workflow](.github/workflows/ci.yml) builds the simulator and runs this test on changes to `main` and pull requests.
 
-## Autores
+## Authors
 
-| Autor | Principais contribuições |
+| Author | Main contributions |
 | --- | --- |
-| [Luís Diogo](https://github.com/luisdiogo15) | Estruturas de dados, operações sobre arrays dinâmicos e funções auxiliares |
-| [Tomás Pita](https://github.com/tpita10) | Inicialização do clube, leitura de ficheiros, gravação e carregamento do progresso, e libertação de memória |
-| Martim Abreu | Gestão do plantel, convocatórias, treino e tática |
-| [Rodrigo Abreu](https://github.com/rodrigoabreu970) | Simulação de jornadas, atualização do estado do clube e integração dos módulos |
+| [Luís Diogo](https://github.com/luisdiogo15) | Data structures, dynamic array operations and utility functions |
+| [Tomás Pita](https://github.com/tpita10) | Club initialisation, file reading, saving and loading progress, and memory release |
+| Martim Abreu | Squad management, selection, training and tactics |
+| [Rodrigo Abreu](https://github.com/rodrigoabreu970) | Matchday simulation, club state updates and module integration |
